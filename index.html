@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alfaham Food Festival</title>
 <meta name="theme-color" content="#000000">
-<meta name="claude:search" content="A phone-friendly menu for an alfaham food festival. Diners scroll or search 39 grilled chicken dishes grouped into gravy, brushed, Chinese and BBQ sections, each with a price before GST and a one-line description. It looks like a grill-house menu card: a black band with the Pathirakozhi logo and a cartoon of chicken legs on a charcoal grill at night. Also called a QR menu or digital menu card.">
+<meta name="claude:search" content="A phone-friendly menu for an alfaham food festival. Diners scroll or search 39 grilled chicken dishes grouped into gravy, brushed, Chinese and BBQ sections, each with a price before GST and a one-line description. It looks like a grill-house menu card: a black band with the festival's entrance arch and the Pathirakozhi logo inside it. Also called a QR menu or digital menu card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a festival menu diners read at the table on their phones
    IDEA a grill-house menu card that opens on the brand: the logo's black night, yellow and orange, then a white card with dotted price leaders
-   PICTURE hand-drawn flat cartoon (art.svg): three alfaham legs on a charcoal grill, flames, stars and a crescent like the logo
+   PICTURE the fest's entrance arch (cut from the user's photo onto black); logo, title and GST note stand in its opening
    COLOUR logo black band, logo yellow title, orange accent, chilli red section heads on a white card; night = embers
    TYPE Baloo 2 800 for names and titles + Inter for descriptions
-   LAYOUT laptop: title left of the grill in the band, menu in two columns; phone: title, grill, chips, one column */
+   LAYOUT one centred column: the arch header, pinned section buttons, then the menu (two columns on laptops) */
 :root{color-scheme:dark;--bg:light-dark(#ffffff,#16100e);--ink:light-dark(#1d1412,#f6ece6);--mut:light-dark(#5e4f49,#c4b1a7);--tur:#f3b21b;--line:light-dark(#ead9cf,#3a2a24);--chip:light-dark(#fbf1ea,#241915);--hd:light-dark(#c62a1c,#f3b21b)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -24,22 +24,14 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.nm{font-family:"Baloo 2",system-ui,sans-serif}
 .top{background:#000;color:#fff}
-.logo{display:block;width:clamp(132px,16vw,190px);height:auto;margin:0 0 clamp(12px,2vw,20px) -6px}
-.topin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:24px;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
-.ttl{padding-bottom:clamp(24px,4vw,48px)}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:800;color:#ffd31a}
-.gst{margin:8px 0 0;font-size:14px;color:#f9a63a}
-.fig{position:relative;height:clamp(200px,28vw,320px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.smoke path{animation:rise 3.4s ease-in-out infinite alternate}
-.smoke path:nth-child(2){animation-delay:-1.2s}
-.smoke path:nth-child(3){animation-delay:-2.1s}
-@keyframes rise{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
-.fl use{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite alternate}
-.fl g:nth-child(3n) use{animation-delay:-.5s}
-.fl g:nth-child(3n+1) use{animation-delay:-.9s}
-@keyframes flick{from{transform:scaleY(.9)}to{transform:scaleY(1.07)}}
-@media(prefers-reduced-motion:reduce){.smoke path,.fl use{animation:none}}
+.top{padding:clamp(12px,3vw,28px) 16px 0}
+/* The fest entrance arch; logo, title and GST note stand inside its opening. Sizes in cqw follow the arch width. */
+.arch{position:relative;width:min(100%,500px,calc((100svh - 150px) * .75));margin:0 auto;container-type:inline-size}
+.archimg{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+.door{position:absolute;left:25%;right:25%;top:45%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{display:block;width:72%;height:auto;margin:0 0 5cqw}
+h1{font-size:8.6cqw;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance;font-weight:800;color:#ffd31a}
+.gst{margin:3.5cqw 0 0;font-size:max(12px,3.3cqw);line-height:1.3;color:#f9a63a}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .barin{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
@@ -63,104 +55,19 @@ h2{font-size:clamp(28px,3.4vw,36px);line-height:1.05;margin:0;font-weight:800;co
 footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mut);font-size:14px}
 @media(max-width:820px){.list{grid-template-columns:minmax(0,1fr)}}
 /* Phone: the search row scrolls away; only the four section buttons stay pinned (top = minus the search row). */
-@media(max-width:600px){.topin{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.ttl{padding-bottom:4px}.fig{height:auto;aspect-ratio:640/340}.fig svg{position:static;display:block}
-.bar{top:-54px}.barin{padding:10px 12px;gap:10px}#q{order:-1;flex:1 1 100%}.chips{gap:6px;flex:1 1 100%}.chips a{flex:1 1 0;justify-content:center;padding:9px 6px;font-size:15px}.chips a b{display:none}
+@media(max-width:600px){.bar{top:-54px}.barin{padding:10px 12px;gap:10px}#q{order:-1;flex:1 1 100%}.chips{gap:6px;flex:1 1 100%}.chips a{flex:1 1 0;justify-content:center;padding:9px 6px;font-size:15px}.chips a b{display:none}
 main,footer{padding-left:16px;padding-right:16px}section{padding-top:22px;scroll-margin-top:70px}.nm,.pr{font-size:19px}.it{padding:12px 0}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="topin">
-    <div class="ttl">
+  <div class="arch">
+    <img class="archimg" src="arch.webp" width="1000" height="1339" alt="">
+    <div class="door">
       <img class="logo" src="logo.webp" width="480" height="424" alt="Pathirakozhi, Unique BBQ Kitchen">
       <h1>Alfaham Food Festival</h1>
       <p class="gst">Prices exclude 5% GST.</p>
     </div>
-    <div class="fig" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 340" preserveAspectRatio="xMidYMax meet">
-  <defs>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".42"/><stop offset=".6" stop-color="#ff5a12" stop-opacity=".12"/><stop offset="1" stop-color="#ff5a12" stop-opacity="0"/></radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe14a"/><stop offset="1" stop-color="#f7941d"/></linearGradient>
-    <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23a"/><stop offset="1" stop-color="#e2451b"/></linearGradient>
-    <clipPath id="legclip"><path d="M104-8C88-10 78-24 58-26C48-27 42-30 36-36C20-54-12-60-40-52C-72-43-92-14-84 14C-77 40-48 52-18 50C8 48 22 42 40 40C66 38 86 14 104 8Z"/></clipPath>
-    <polygon id="star" points="0,-10 2.59,-3.56 9.51,-3.09 4.18,1.36 5.88,8.09 0,4.4 -5.88,8.09 -4.18,1.36 -9.51,-3.09 -2.59,-3.56" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-    <g id="flame">
-      <path d="M-14 0C-28-14-22-36-8-50C-8-40-3-36 1-38C-2-54 6-68 16-76C14-60 28-48 28-28C28-12 20-2 12 0Z" fill="#f7741d"/>
-      <path d="M-5 0C-14-9-11-23-3-31C-2-25 2-23 5-25C4-35 9-43 14-47C13-37 20-29 19-17C18-8 13-1 8 0Z" fill="#ffd23a"/>
-    </g>
-    <g id="coal"><ellipse rx="16" ry="11" fill="url(#ember)"/><path d="M-16-1C-14-10-4-12 4-11C12-10 16-5 16-1C10-6 0-7-16-1Z" fill="#2b1712"/></g>
-    <g id="leg">
-      <rect x="96" y="-6" width="34" height="12" rx="6" fill="#fff0d2"/>
-      <circle cx="131" cy="-7.5" r="8.5" fill="#fff0d2"/><circle cx="131" cy="7.5" r="8.5" fill="#fff0d2"/>
-      <path d="M124 9C130 14 137 13 139 7" stroke="#e3c79a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M104-8C88-10 78-24 58-26C48-27 42-30 36-36C20-54-12-60-40-52C-72-43-92-14-84 14C-77 40-48 52-18 50C8 48 22 42 40 40C66 38 86 14 104 8Z" fill="#e8521a"/>
-      <g clip-path="url(#legclip)">
-        <path d="M-92 18C-50 50 40 34 106 -2L106 70L-92 70Z" fill="#b6330d"/>
-        <ellipse cx="-38" cy="-34" rx="40" ry="13" transform="rotate(-10 -38 -34)" fill="#ff8f33"/>
-        <ellipse cx="62" cy="-14" rx="22" ry="7" transform="rotate(14 62 -14)" fill="#ff8f33"/>
-        <path d="M36-38C25-22 25-4 35 14" stroke="#9c2a0b" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <g stroke="#3b1407" stroke-width="8.5" stroke-linecap="round" fill="none">
-          <path d="M-60-26Q-52 2-58 28"/><path d="M-35-37Q-25 2-33 37"/><path d="M-9-39Q1 0-7 38"/><path d="M16-30Q23 2 17 33"/>
-          <path d="M52-13Q57 8 53 27"/><path d="M73-8Q77 5 74 17"/>
-        </g>
-        <path d="M-70-14C-64-30-50-41-32-45" stroke="#ffe2b0" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <circle cx="-74" cy="-2" r="3" fill="#ffe2b0"/>
-      </g>
-    </g>
-  </defs>
-
-  <ellipse cx="320" cy="232" rx="330" ry="140" fill="url(#glow)"/>
-
-  <g transform="translate(556 52) rotate(-32)"><path d="M0-30A30 30 0 0 0 0 30A36 36 0 0 1 0-30Z" fill="url(#gold)"/></g>
-  <use href="#star" transform="translate(40 44) scale(.8)"/>
-  <use href="#star" transform="translate(152 22) scale(.55)"/>
-  <use href="#star" transform="translate(270 40) scale(.7)"/>
-  <use href="#star" transform="translate(402 20) scale(.5)"/>
-  <use href="#star" transform="translate(478 62) scale(.6)"/>
-  <use href="#star" transform="translate(612 112) scale(.55)"/>
-  <use href="#star" transform="translate(22 128) scale(.5)"/>
-
-  <g class="smoke" fill="none" stroke="#ffe9d6" stroke-linecap="round">
-    <path d="M150 96C136 78 160 66 148 46C140 34 152 24 148 12" stroke-width="8" opacity=".34"/>
-    <path d="M338 84C352 64 326 52 340 32C348 20 336 12 340 4" stroke-width="9" opacity=".28"/>
-    <path d="M500 100C488 84 508 74 498 58" stroke-width="7" opacity=".3"/>
-  </g>
-
-  <g class="fl">
-    <g transform="translate(100 238) scale(.8)"><use href="#flame"/></g>
-    <g transform="translate(138 238) scale(-1.1 1.1)"><use href="#flame"/></g>
-    <g transform="translate(180 238) scale(.9)"><use href="#flame"/></g>
-    <g transform="translate(222 238) scale(1.25)"><use href="#flame"/></g>
-    <g transform="translate(262 238) scale(-.85 .85)"><use href="#flame"/></g>
-    <g transform="translate(300 238) scale(1.1)"><use href="#flame"/></g>
-    <g transform="translate(342 238) scale(-1.3 1.3)"><use href="#flame"/></g>
-    <g transform="translate(384 238) scale(.9)"><use href="#flame"/></g>
-    <g transform="translate(424 238) scale(1.15)"><use href="#flame"/></g>
-    <g transform="translate(464 238) scale(-.85 .85)"><use href="#flame"/></g>
-    <g transform="translate(504 238) scale(1.1)"><use href="#flame"/></g>
-    <g transform="translate(542 238) scale(-.8 .8)"><use href="#flame"/></g>
-  </g>
-
-  <g>
-    <use href="#coal" transform="translate(88 236)"/><use href="#coal" transform="translate(118 233) scale(.9)"/><use href="#coal" transform="translate(148 236) scale(1.05 .9)"/><use href="#coal" transform="translate(180 234)"/><use href="#coal" transform="translate(212 236) scale(.9 1)"/><use href="#coal" transform="translate(242 233) scale(1.1 .9)"/><use href="#coal" transform="translate(274 236)"/><use href="#coal" transform="translate(304 234) scale(.9)"/><use href="#coal" transform="translate(334 236) scale(1.1 .95)"/><use href="#coal" transform="translate(366 233)"/><use href="#coal" transform="translate(396 236) scale(.9 1)"/><use href="#coal" transform="translate(426 234) scale(1.05 .9)"/><use href="#coal" transform="translate(458 236)"/><use href="#coal" transform="translate(488 233) scale(.9)"/><use href="#coal" transform="translate(518 236) scale(1.1 .95)"/><use href="#coal" transform="translate(550 234)"/>
-  </g>
-
-  <!-- grate -->
-  <rect x="61" y="200" width="6" height="42" rx="3" fill="#7a6258"/><rect x="573" y="200" width="6" height="42" rx="3" fill="#7a6258"/>
-  <rect x="44" y="199" width="552" height="6" rx="3" fill="#8e7468"/>
-
-  <!-- chicken -->
-  <use href="#leg" transform="translate(124 150) rotate(-15) scale(.82)"/>
-  <use href="#leg" transform="translate(300 145) rotate(-11) scale(.88)"/>
-  <use href="#leg" transform="translate(480 151) rotate(-16) scale(.82)"/>
-
-  <!-- grill body -->
-  <path d="M112 300L98 334M528 300L542 334" stroke="#3a2a25" stroke-width="10" stroke-linecap="round"/>
-  <path d="M70 246H570L548 304H92Z" fill="#2a1d19"/>
-  <path d="M500 246H570L548 304H486Z" fill="#1a110e"/>
-  <rect x="56" y="238" width="528" height="14" rx="6" fill="#4d3a33"/>
-  <rect x="62" y="240" width="400" height="3" rx="1.5" fill="#f7941d" opacity=".75"/>
-  <g fill="url(#ember)"><circle cx="160" cy="278" r="6.5"/><circle cx="240" cy="278" r="6.5"/><circle cx="320" cy="278" r="6.5"/><circle cx="400" cy="278" r="6.5"/><circle cx="480" cy="278" r="6.5"/></g>
-</svg></div>
   </div>
 </header>
 <nav class="bar" aria-label="Menu sections">
