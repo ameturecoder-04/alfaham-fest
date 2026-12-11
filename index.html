@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alfaham Food Festival</title>
+<meta name="claude:search" content="A phone-friendly menu for an alfaham food festival. Diners scroll or search 39 grilled chicken dishes grouped into gravy, brushed, Chinese and BBQ sections, each with a price before GST and a one-line description. It looks like a printed grill-house menu card with a red band and a charcoal grill illustration. Also called a QR menu or digital menu card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a festival menu diners read at the table on their phones
+   IDEA a printed grill-house menu card: red header band, dotted price leaders
+   PICTURE skewered alfaham over a glowing charcoal grill, smoke rising
+   COLOUR white card, chilli red band, turmeric accent, charcoal ink; night = embers
+   TYPE Baloo 2 800 for names and titles + Inter for descriptions
+   LAYOUT laptop: title left of the grill in the band, menu in two columns; phone: title, grill, chips, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100e);--ink:light-dark(#1d1412,#f6ece6);--mut:light-dark(#5e4f49,#c4b1a7);--red:light-dark(#c62a1c,#7d1a12);--red2:light-dark(#a31f14,#5c120c);--tur:#f3b21b;--line:light-dark(#ead9cf,#3a2a24);--chip:light-dark(#fbf1ea,#241915);--hd:light-dark(#c62a1c,#f3b21b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.nm{font-family:"Baloo 2",system-ui,sans-serif}
+.top{background:var(--red);color:#fff}
+.topin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:24px;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.ttl{padding-bottom:clamp(24px,4vw,48px)}
+.kick{font-weight:600;color:#ffe3a3;margin:0 0 6px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:800}
+.sub{margin:12px 0 0;max-width:34ch;color:#ffeae4}
+.gst{margin:8px 0 0;font-size:14px;color:#ffe3a3}
+.fig{position:relative;height:clamp(190px,26vw,280px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.barin{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chips a b{color:var(--hd);font-weight:600}
+.chips a:focus-visible,#q:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+#q{flex:0 1 240px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+section{padding-top:28px;scroll-margin-top:76px}
+h2{font-size:clamp(28px,3.4vw,36px);line-height:1.05;margin:0;font-weight:800;color:var(--hd)}
+.blurb{margin:2px 0 10px;color:var(--mut)}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.it{padding:14px 0;border-bottom:1px dashed var(--line)}
+.row{display:flex;align-items:baseline;gap:8px}
+.nm{font-size:20px;font-weight:600;line-height:1.2}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.pr{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ds{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.none{padding:28px 0;color:var(--mut);display:none}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mut);font-size:14px}
+.flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+.flame:nth-of-type(2n){animation-duration:1.15s}
+@keyframes fl{from{transform:scaleY(.86)}to{transform:scaleY(1.08)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+@media(max-width:820px){.list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.topin{grid-template-columns:minmax(0,1fr);gap:0}.ttl{padding-bottom:8px}.fig{height:180px}#q{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="ttl">
+      <p class="kick">Pathirakozhi, Aluva</p>
+      <h1>Alfaham Food Festival</h1>
+      <p class="sub">39 new ways with our charcoal-grilled alfaham. Pick a flavour and tell your server.</p>
+      <p class="gst">Prices exclude 5% GST.</p>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 600 280" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="coal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#d23b12"/></linearGradient>
+          <linearGradient id="meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0782f"/><stop offset="1" stop-color="#9c3a14"/></linearGradient>
+          <linearGradient id="smk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <g id="leg"><ellipse cx="0" cy="0" rx="58" ry="34" fill="url(#meat)"/><ellipse cx="-14" cy="-12" rx="30" ry="12" fill="#f29a52" opacity=".55"/><path d="M-40 6 l14 -18 M-14 14 l14 -22 M12 14 l14 -22 M36 4 l10 -14" stroke="#5a1c08" stroke-width="5" stroke-linecap="round"/><rect x="52" y="-7" width="34" height="14" rx="7" fill="#f6e7d4"/><circle cx="90" cy="-6" r="9" fill="#f6e7d4"/><circle cx="90" cy="7" r="9" fill="#f6e7d4"/></g>
+        </defs>
+        <path d="M150 120 C130 80 190 70 170 30 C160 10 190 0 200 -10 L230 -10 C215 20 250 40 230 80 C215 110 250 115 240 130Z" fill="url(#smk)"/>
+        <path d="M380 120 C360 85 410 70 395 35 C385 15 410 5 418 -10 L440 -10 C430 20 460 45 445 85 C435 110 460 118 452 130Z" fill="url(#smk)"/>
+        <rect x="40" y="226" width="520" height="54" rx="8" fill="#2a1a15"/>
+        <rect x="40" y="226" width="520" height="8" fill="#3d2620"/>
+        <g>
+          <path class="flame" d="M90 232 q14 -40 26 -6 q8 -26 20 0z" fill="url(#coal)"/>
+          <path class="flame" d="M170 232 q16 -48 30 -4 q10 -30 22 0z" fill="url(#coal)"/>
+          <path class="flame" d="M260 232 q14 -40 26 -6 q8 -26 20 0z" fill="url(#coal)"/>
+          <path class="flame" d="M340 232 q16 -48 30 -4 q10 -30 22 0z" fill="url(#coal)"/>
+          <path class="flame" d="M430 232 q14 -40 26 -6 q8 -26 20 0z" fill="url(#coal)"/>
+        </g>
+        <g fill="#1a0f0c"><rect x="50" y="196" width="500" height="6" rx="3"/><rect x="50" y="212" width="500" height="6" rx="3"/></g>
+        <rect x="30" y="160" width="540" height="7" rx="3.5" fill="#d9d4cf"/>
+        <use href="#leg" x="150" y="160"/>
+        <use href="#leg" x="330" y="158" transform="rotate(-4 330 158)"/>
+        <ellipse cx="300" cy="276" rx="260" ry="6" fill="#000" opacity=".25"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<nav class="bar" aria-label="Menu sections">
+  <div class="barin">
+    <div class="chips" id="chips"></div>
+    <input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off">
+  </div>
+</nav>
+<main id="menu"></main>
+<p class="none" id="none" style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 28px">No dish matches that search.</p>
+<footer>Prices are in Indian rupees and exclude 5% GST, which is added to the bill.</footer>
+<script>
+{
+const DATA = [{"id": "gravy", "title": "Gravy Alfaham", "blurb": "Grilled alfaham served in a rich gravy.", "items": [{"n": "Alfaham Ghee Roast", "p": 320, "d": "Arabic-style grilled chicken in a rich, tangy, and fiery Mangalorean-style ghee roast masala."}, {"n": "Angamaly Mango Curry Alfaham", "p": 320, "d": "Alfaham simmered in a rich, golden-yellow Angamaly-style gravy infused with the authentic tang of raw mango."}, {"n": "Idimanga Kulukki Alfaham", "p": 320, "d": "Smoky Alfaham tossed in a zesty raw mango, chilli, shallots, and coconut oil glaze."}, {"n": "Kashmiri Zaffarani Alfaham", "p": 320, "d": "Grilled Alfaham coated in a creamy, mildly sweet Kashmiri glaze of saffron, honey, and dry ginger."}, {"n": "Pineapple Kanthari Alfaham", "p": 320, "d": "Alfaham in a sweet and fiery gravy of pineapple and bird's eye chilli (kanthari)."}, {"n": "Pink Lady Alfaham", "p": 320, "d": "Grilled chicken served in a creamy, mildly sweet pink gravy made with beetroot and white chocolate."}, {"n": "Afghani Kaju Alfaham", "p": 299, "d": "Mild, velvety grilled Alfaham marinated in fresh cream and cashew paste."}, {"n": "Alfaham Butter Masala", "p": 299, "d": "Grilled Alfaham served in a smooth, mildly sweet makhani gravy enriched with butter and fresh cream."}, {"n": "Bangkok Curcuma Alfaham", "p": 299, "d": "Grilled chicken in a creamy Bangkok-style Thai yellow curry gravy with coconut milk and yellow capsicum."}, {"n": "Irish Coffee Alfaham", "p": 299, "d": "Charcoal-grilled chicken glazed in a sweet, creamy blend of Irish coffee cream and milk chocolate."}, {"n": "Kolhapuri Alfaham", "p": 299, "d": "Alfaham finished in a creamy, spiced Kolhapuri gravy with tossed veggies."}, {"n": "Patiyala Alfaham", "p": 299, "d": "Grilled chicken served in a rich, creamy Patiyala-style gravy of cashew, Kashmiri chilli, and kasuri methi."}, {"n": "Puliyilayi Chutta Alfaham", "p": 299, "d": "Banana leaf-finished Alfaham brushed with a tangy, spicy paste of tamarind leaves, bird's eye chilli, and garlic."}, {"n": "Thai Creamy Alfaham", "p": 299, "d": "Grilled Alfaham served in a rich, creamy Thai red curry gravy with coconut milk and fresh cream."}, {"n": "Thai Prik Alfaham", "p": 299, "d": "Alfaham with the aromatic, spicy, and creamy flavours of traditional Thai green curry."}, {"n": "Dhill Kush Alfaham", "p": 259, "d": "Smoky Alfaham meets rich Shawaya masala, infused with fragrant Arabic flavours."}]}, {"id": "brushed", "title": "Brushed Alfaham", "blurb": "Grilled alfaham brushed with a bold glaze.", "items": [{"n": "Al Muzajad Bil Burtuqal Alfaham", "p": 320, "d": "Charcoal-grilled chicken glazed in a sweet, citrusy blend of orange juice, marmalade, and honey."}, {"n": "Tabasco Alfaham", "p": 320, "d": "Smoky Alfaham glazed with a tangy, spicy blend of Tabasco sauce, tomato, and paprika."}, {"n": "Korean BBQ", "p": 299, "d": "Grilled chicken finished with a spicy, savoury Korean glaze of gochujang, sriracha, and kimchi masala."}, {"n": "Badhiya Alfaham", "p": 259, "d": "Mildly spiced masala with a sesame and clove glaze over traditional smoky Alfaham."}, {"n": "Bellari Alfaham", "p": 259, "d": "Red chilli and black pepper Alfaham infused with our rich, secret house sauces."}, {"n": "Bhut Jolokia Alfaham", "p": 259, "d": "A very hot Alfaham, coated in a fiery house spice glaze with chilli oil."}, {"n": "Green Grilled Alfaham", "p": 259, "d": "Herbal grilled Alfaham in a creamy green masala of mint, coriander and green chilli."}, {"n": "Jamaican Alfaham", "p": 259, "d": "Alfaham with a spicy, tangy Caribbean jerk-inspired marinade."}, {"n": "Mexican Alfaham", "p": 259, "d": "Smoky chicken coated in a fiery glaze of Mexican seasoning, paprika, and sriracha."}, {"n": "Moroccan Alfaham", "p": 259, "d": "Smoky Alfaham brushed with a fiery red glaze of paprika, sriracha, and peri peri spice."}, {"n": "Persian Alfaham", "p": 259, "d": "Grilled Alfaham coated in a tangy, aromatic Persian-style glaze of sumac, cumin, and cardamom."}, {"n": "Tamarind Chutney Alfaham", "p": 259, "d": "Grilled Alfaham brushed with a tangy, spicy chutney paste of tamarind, shallots, and dry red chillies."}, {"n": "Teriyaki Alfaham", "p": 259, "d": "Grilled chicken glazed with a sweet, savoury blend of teriyaki sauce, BBQ sauce, and garlic."}, {"n": "Turkish Alfaham", "p": 259, "d": "Grilled Alfaham brushed with a spiced olive oil glaze of Kashmiri chilli, black pepper, and Arabic masala."}, {"n": "Wayanadan Alfaham", "p": 259, "d": "Freshly crushed blend of curry leaves, dried coconut, cracked black pepper, and zesty lemon in pure coconut oil."}]}, {"id": "chinese", "title": "Chinese Alfaham", "blurb": "Grilled alfaham tossed Chinese style.", "items": [{"n": "Manavatti Alfaham", "p": 320, "d": "Banana leaf–roasted Alfaham richly coated in our signature sweet, tangy, and sour naadan gravy."}, {"n": "Nallam Petti Kondattom", "p": 259, "d": "Tamil Nadu–style Kondattam masala with onions, capsicum, and a rich, tangy crushed-chilli tomato fusion glaze."}, {"n": "Spicy Dragon Alfaham", "p": 259, "d": "Wok-tossed in a sweet, spicy Chinese-style glaze with onions, capsicum and a touch of honey."}]}, {"id": "bbq", "title": "BBQ Specials", "blurb": "New BBQ flavours from the grill.", "items": [{"n": "Bloody Mary Alfaham", "p": 299, "d": "Smoky Alfaham brushed with a tangy, peppery glaze of tomato juice, Worcestershire sauce, and Tabasco."}, {"n": "Madikeri Alfaham", "p": 299, "d": "Grilled chicken brushed with a tangy, peppery Coorg-style herb glaze of coriander, mint, and green pepper."}, {"n": "Travancore Polappan Alfaham", "p": 299, "d": "Grilled Alfaham coated in a fiery Travancore glaze of bird's eye chilli, garlic, and coconut oil."}, {"n": "Burnt Garlic Alfaham", "p": 259, "d": "Charcoal-grilled chicken glazed in a savoury, fiery blend of fried garlic, sweet chilli sauce, and sriracha."}, {"n": "Kummatti Alfaham", "p": 259, "d": "Grilled Alfaham brushed with a tangy, spicy glaze of shallots, curry leaves, and chilli flakes."}]}];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const menu = document.getElementById("menu"), chips = document.getElementById("chips"), q = document.getElementById("q"), none = document.getElementById("none");
+chips.innerHTML = DATA.map(s => `<a href="#${esc(s.id)}">${esc(s.title)} <b>${s.items.length}</b></a>`).join("");
+menu.innerHTML = DATA.map(s => `<section id="${esc(s.id)}"><h2>${esc(s.title)}</h2><p class="blurb">${esc(s.blurb)}</p><ul class="list">${
+  s.items.map(i => `<li class="it" data-k="${esc((i.n + " " + i.d).toLowerCase())}"><div class="row"><span class="nm">${esc(i.n)}</span><span class="dots"></span><span class="pr">₹${esc(i.p)}</span></div><p class="ds">${esc(i.d)}</p></li>`).join("")
+}</ul></section>`).join("");
+q.addEventListener("input", () => {
+  const t = q.value.trim().toLowerCase();
+  let shown = 0;
+  for (const sec of menu.querySelectorAll("section")) {
+    let n = 0;
+    for (const li of sec.querySelectorAll(".it")) { const ok = !t || li.dataset.k.includes(t); li.style.display = ok ? "" : "none"; if (ok) n++; }
+    sec.style.display = n ? "" : "none"; shown += n;
+  }
+  none.style.display = shown ? "none" : "block";
+});
+}
+</script>
+</body>
+</html>
